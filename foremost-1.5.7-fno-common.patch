@@ -1,0 +1,71 @@
+diff -Naur foremost-1.5.7/api.c foremost-1.5.7/api.c
+--- foremost-1.5.7/api.c	2010-03-02 03:49:30.000000000 +0100
++++ foremost-1.5.7/api.c	2026-12-13 00:43:44.448372874 +0100
+@@ -6,6 +6,8 @@
+ #include "main.h"
+ #include "ole.h"
+ 
++struct DIRECTORY *dirlist, *dl;
++
+ /*Some ugly globals
+ * This API should be re-written
+ * in a modular fashion*/
+diff -Naur foremost-1.5.7/main.c foremost-1.5.7/main.c
+--- foremost-1.5.7/main.c	2010-03-02 03:49:30.000000000 +0100
++++ foremost-1.5.7/main.c	2026-12-13 00:43:44.448306873 +0100
+@@ -16,6 +16,10 @@
+  */
+ #include "main.h"
+ 
++char wildcard;
++s_spec search_spec[50];
++int signal_caught;
++
+ #ifdef __WIN32
+ 
+ /* Allows us to open standard input in binary mode by default 
+diff -Naur foremost-1.5.7/main.h foremost-1.5.7/main.h
+--- foremost-1.5.7/main.h	2010-03-02 03:49:30.000000000 +0100
++++ foremost-1.5.7/main.h	2026-12-13 00:43:44.448257022 +0100
+@@ -292,7 +292,7 @@
+ /* -----------------------------------------------------------------
+    State Variable and Global Variables
+    ----------------------------------------------------------------- */
+-char wildcard;
++extern char wildcard;
+ typedef struct f_state 
+ {
+   off_t mode;
+@@ -344,7 +344,7 @@
+     int written; /*used for -a mode*/
+ }s_spec;
+ 
+-s_spec search_spec[50];  /*ARRAY OF BUILTIN SEARCH TYPES*/
++extern s_spec search_spec[50];  /*ARRAY OF BUILTIN SEARCH TYPES*/
+ 
+ typedef struct f_info {
+   char *file_name;
+@@ -367,7 +367,7 @@
+ } f_info;
+ 
+ /* Set if the user hits ctrl-c */
+-int signal_caught;
++extern int signal_caught;
+ 
+ /* -----------------------------------------------------------------
+    Function definitions
+diff -Naur foremost-1.5.7/ole.h foremost-1.5.7/ole.h
+--- foremost-1.5.7/ole.h	2010-03-02 03:49:30.000000000 +0100
++++ foremost-1.5.7/ole.h	2026-12-13 00:43:44.448339503 +0100
+@@ -84,8 +84,9 @@
+ 	int		s2;
+ 	int		d1;
+ 	int		d2;
+-}
+-*dirlist, *dl;
++};
++
++extern struct DIRECTORY *dirlist, *dl;
+ 
+ int				get_dir_block(unsigned char *fd, int blknum, int buffersize);
+ int				get_dir_info(unsigned char *src);

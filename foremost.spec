@@ -9,6 +9,8 @@ Group:          File tools
 License:        Public Domain
 URL:            https://foremost.sourceforge.net/
 Source0:        http://foremost.sourceforge.net/pkg/foremost-%{version}.tar.gz
+# GCC defaults to -fno-common, so header definitions of the search globals collide.
+Patch0:         foremost-1.5.7-fno-common.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root
 
 BuildRequires:	make
@@ -21,7 +23,7 @@ footers are specified by a configuration file, so you can pick and
 choose which headers you want to look for.
 
 %prep
-%setup -q
+%autosetup -p1
 %{__perl} -pi -e 's/-O2/%{optflags}/g' Makefile
 %{__perl} -pi -e 's|/usr/local/etc|%{_sysconfdir}|' config.c
 
